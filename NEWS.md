@@ -1,3 +1,8 @@
+# graphlayouts 1.2.3
+
+* use air formatter
+* refactoring C++ code regarding stress majorization
+
 # graphlayouts 1.2.2
 
 * fixed a bug in multilevel layouts that prevented proper handling of layouts in lists
