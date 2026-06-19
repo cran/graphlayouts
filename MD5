@@ -1,7 +1,7 @@
-feab7e873500069ba161770ca6ac2958 *DESCRIPTION
+066836fefbabb943a8a63de04c8cb825 *DESCRIPTION
 e7169b5a4594da18e5ad9ba2db89154d *LICENSE
 4cd20682aab2b1c8ad5d626bd096684c *NAMESPACE
-64cba578b94a1b10c0e64512ca61d39d *NEWS.md
+1a9f7efdd6d3ed72a15cee2397aa9db9 *NEWS.md
 ce6b8bd06b8d0a51431241645ba9afb5 *R/RcppExports.R
 54f5b92029761de925ecd8b9a4b38181 *R/annotate_functions.R
 0c614accab28c774c38f845e887bb744 *R/data-examples.R
@@ -13,7 +13,7 @@ b475338d3d5e1a1ae8f647935d075e46 *R/layout_large_graphs.R
 a02a9392144f3c27250a8c34ee59f184 *R/layout_manipulate.R
 bc655e3d4824072bd029a0037afa0cb0 *R/layout_multilevel.R
 da32049219ea03795ff1e9b0a462892e *R/layout_spectral.R
-70675ade4debf3393d387c609793f387 *R/layout_stress.R
+ec0c0f703721b3ab0cc0188fc55c0e67 *R/layout_stress.R
 f2561a5d96653339e24ea2020f9fd191 *R/layout_umap.R
 e4720982b849ebf807a48695b2d560e6 *R/layouts.R
 4ba15abedaff2bb8d0609f9c0aff13fa *R/metro_multicriteria.R
@@ -78,4 +78,4 @@ f1189f3b9a4db3139a09eb7ac0aecf09 *tests/testthat/test-layout_large_graphs.R
 6c6a165c85766afb67c35b4398b7da61 *tests/testthat/test-layout_spectral.R
 b6054fac04e7d7eaab60dd9a62e03731 *tests/testthat/test-layouts.R
 8850fd34aad9b48f09aaed79e0442350 *tests/testthat/test-misc.R
-15ccd3185f33e546d330a7c4feaa0d49 *tests/testthat/test-stress_majorization.R
+af2b19305b61257cdbc6f1659d6fc31d *tests/testthat/test-stress_majorization.R
