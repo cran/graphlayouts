@@ -6,18 +6,36 @@
 \alias{layout_igraph_sparse_stress}
 \title{sparse stress graph layout}
 \usage{
-layout_with_sparse_stress(g, pivots, weights = NA, iter = 500)
+layout_with_sparse_stress(
+  g,
+  pivots,
+  weights = NA,
+  iter = 500,
+  tol = 1e-04,
+  bbox = 30
+)
 
-layout_igraph_sparse_stress(g, pivots, weights = NA, iter = 500, circular)
+layout_igraph_sparse_stress(
+  g,
+  pivots,
+  weights = NA,
+  iter = 500,
+  tol = 1e-04,
+  circular
+)
 }
 \arguments{
 \item{g}{igraph object}
 
 \item{pivots}{number of pivots}
 
-\item{weights}{ignored}
+\item{weights}{possibly a numeric vector with edge weights. If this is NULL and the graph has a weight edge attribute, then the attribute is used. If this is NA then no weights are used (even if the graph has a weight attribute). By default, weights are ignored. See details for more.}
 
-\item{iter}{number of iterations during stress optimization}
+\item{iter}{maximum number of iterations during stress optimization}
+
+\item{tol}{stopping criterion for stress optimization}
+
+\item{bbox}{width of layout. Only relevant to determine the placement of disconnected graphs}
 
 \item{circular}{not used}
 }
@@ -28,6 +46,10 @@ matrix of xy coordinates
 stress majorization for larger graphs based on a set of pivot nodes.
 }
 \details{
+Weights are interpreted as edge lengths: an edge with weight w is drawn with length close to w, and distances to pivots are weighted shortest paths. In most cases, the inverse of the edge weights should be used to ensure that the endpoints of an edges with higher weights are closer together (weights=1/E(g)$weight).
+
+Pivots are sampled with a fixed seed, so the layout is reproducible. Disconnected graphs are laid out per component (with at most \code{pivots} pivots each) and the components are arranged next to each other.
+
 The layout_igraph_* function should not be used directly. It is only used as an argument for plotting with 'igraph'.
 'ggraph' natively supports the layout.
 }

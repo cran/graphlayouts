@@ -12,14 +12,7 @@ layout_igraph_stress <- function(
 ) {
   xy <- layout_with_stress(g, weights, iter, tol, mds, bbox)
 
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 #' @rdname layout_focus
@@ -34,14 +27,7 @@ layout_igraph_focus <- function(
   circular
 ) {
   xy <- layout_with_focus(g, v, weights, iter, tol)$xy
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 #' @rdname layout_centrality
@@ -57,14 +43,7 @@ layout_igraph_centrality <- function(
   circular
 ) {
   xy <- layout_with_centrality(g, cent, scale, iter, tol, tseq)
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 #' @rdname layout_backbone
@@ -72,14 +51,7 @@ layout_igraph_centrality <- function(
 #' @export
 layout_igraph_backbone <- function(g, keep = 0.2, backbone = TRUE, circular) {
   xy <- layout_as_backbone(g, keep, backbone)$xy
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 #' @rdname layout_spectral
@@ -92,29 +64,15 @@ layout_igraph_eigen <- function(
   circular
 ) {
   xy <- layout_with_eigen(g, type, ev)
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 #' @rdname layout_pmds
 #' @param circular not used
 #' @export
 layout_igraph_pmds <- function(g, pivots, weights = NA, D = NULL, circular) {
-  xy <- layout_with_pmds(g, pivots, weights)
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  xy <- layout_with_pmds(g, pivots, weights, D)
+  .node_table(g, xy)
 }
 
 #' @rdname layout_sparse_stress
@@ -125,17 +83,28 @@ layout_igraph_sparse_stress <- function(
   pivots,
   weights = NA,
   iter = 500,
+  tol = 0.0001,
   circular
 ) {
-  xy <- layout_with_sparse_stress(g, pivots, weights, iter)
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  xy <- layout_with_sparse_stress(g, pivots, weights, iter, tol)
+  .node_table(g, xy)
+}
+
+#' @rdname layout_spx
+#' @param circular not used
+#' @export
+layout_igraph_spx <- function(
+  g,
+  weights = NA,
+  crossing_weight = 2,
+  iter = 500,
+  tol = 0.0001,
+  mds = TRUE,
+  bbox = 30,
+  circular
+) {
+  xy <- layout_with_spx(g, weights, crossing_weight, iter, tol, mds, bbox)
+  .node_table(g, xy)
 }
 
 #' @rdname layout_constrained_stress
@@ -163,14 +132,7 @@ layout_igraph_constrained_stress <- function(
     bbox
   )
 
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 #' @rdname layout_multilevel
@@ -199,14 +161,7 @@ layout_igraph_multilevel <- function(
     alpha,
     beta
   )
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 #' @rdname layout_umap
@@ -214,14 +169,7 @@ layout_igraph_multilevel <- function(
 #' @export
 layout_igraph_umap <- function(g, circular, ...) {
   xy <- layout_with_umap(g, ...)
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 #' @rdname layout_focus_group
@@ -238,14 +186,7 @@ layout_igraph_focus_group <- function(
   circular
 ) {
   xy <- layout_with_focus_group(g, v, group, shrink, weights, iter, tol)
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 #' @rdname layout_centrality_group
@@ -260,14 +201,7 @@ layout_igraph_centrality_group <- function(
   ...
 ) {
   xy <- layout_with_centrality_group(g, cent, group, shrink, ...)
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 
@@ -286,14 +220,7 @@ layout_igraph_fixed_coords <- function(
 ) {
   xy <- layout_with_fixed_coords(g, coords, weights, iter, tol, mds, bbox)
 
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
-  nodes
+  .node_table(g, xy)
 }
 
 #' @rdname layout_tree_unrooted
@@ -311,12 +238,17 @@ layout_igraph_tree_unrooted <- function(
 ) {
   xy <- layout_as_tree_unrooted(g, mode, weights, daylight_iter, iter, tol, bbox)
 
-  nodes <- data.frame(x = xy[, 1], y = xy[, 2])
-  nodes$circular <- FALSE
-  extraData <- as.data.frame(igraph::vertex_attr(g))
-  nodes <- cbind(
-    nodes,
-    extraData[, !names(extraData) %in% names(nodes), drop = FALSE]
-  )
+  .node_table(g, xy)
+}
+
+# Node table returned by the layout_igraph_* functions: coordinates, the
+# circular flag and all vertex attributes that do not clash with them.
+.node_table <- function(g, xy) {
+  nodes <- data.frame(x = xy[, 1], y = xy[, 2], circular = FALSE)
+  extra <- as.data.frame(igraph::vertex_attr(g))
+  extra <- extra[, !names(extra) %in% names(nodes), drop = FALSE]
+  if (ncol(extra) > 0) {
+    nodes <- cbind(nodes, extra)
+  }
   nodes
 }
